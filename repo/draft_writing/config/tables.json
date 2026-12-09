@@ -1,0 +1,7 @@
+{
+  "root": "../..",
+  "output_dir": "draft/components",
+  "main_run": "grouped_nested_20261003-0930",
+  "filters_run": "grouped_nested_filters_20261008-2344",
+  "decimals": 3
+}

@@ -1,0 +1,164 @@
+{
+  "name": "grouped_nested_filters",
+  "protocol": "grouped_nested",
+  "seed": 42,
+  "n_jobs": 1,
+  "data": {
+    "file": "gse21510/lcm_cancer.csv.gz",
+    "target": "recurrence",
+    "group": "patient",
+    "stage": "stage",
+    "stage_order": [
+      "0",
+      "1",
+      "2a",
+      "2b",
+      "3a",
+      "3b",
+      "3c",
+      "4"
+    ],
+    "drop": [
+      "patient",
+      "stage"
+    ]
+  },
+  "preprocess": {
+    "smote_k_neighbors": 5,
+    "top_variance_k": 500,
+    "drop_control_probes": false
+  },
+  "cv": {
+    "splits": 3,
+    "repeats": 5
+  },
+  "nested": {
+    "outer_splits": 5,
+    "repeats": 3,
+    "workers": 8,
+    "kinds": [
+      "filters"
+    ]
+  },
+  "selection": {
+    "max_iters": 200,
+    "scoring": "balanced_accuracy",
+    "alpha": 0.78,
+    "initial_temperature": 0.05,
+    "final_temperature": 0.001,
+    "step_size": 0.1,
+    "schemes": {
+      "SA-1": {
+        "reach": 0.3
+      },
+      "SA-2": {
+        "reach": 0.6
+      },
+      "SA-3": {
+        "reach": 1.0
+      }
+    }
+  },
+  "tuning": {
+    "scoring": "f1",
+    "fixed": {
+      "RandomForest": {
+        "n_jobs": 1
+      },
+      "XGBoost": {
+        "n_jobs": 1
+      }
+    },
+    "models": {
+      "RandomForest": {
+        "n_estimators": [
+          100,
+          200,
+          400
+        ],
+        "max_depth": [
+          null,
+          5,
+          10
+        ],
+        "max_features": [
+          "sqrt",
+          0.3
+        ]
+      },
+      "AdaBoost": {
+        "n_estimators": [
+          50,
+          100,
+          200
+        ],
+        "learning_rate": [
+          0.1,
+          0.5,
+          1.0
+        ],
+        "algorithm": [
+          "SAMME"
+        ]
+      },
+      "XGBoost": {
+        "n_estimators": [
+          100,
+          300
+        ],
+        "max_depth": [
+          3,
+          6
+        ],
+        "learning_rate": [
+          0.1,
+          0.3
+        ],
+        "subsample": [
+          0.8,
+          1.0
+        ],
+        "scale_pos_weight": [
+          1.0
+        ]
+      }
+    }
+  },
+  "ensemble": {
+    "tree_model": "RandomForest",
+    "thresholds": [
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "max_cap": 0.45,
+    "max_iters": 100,
+    "initial_temperature": 0.05,
+    "final_temperature": 0.001,
+    "oof_splits": 5
+  },
+  "baselines": {
+    "random_mask_fraction": 0.5,
+    "l1_c": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ]
+  },
+  "report": {
+    "n_boot": 500
+  },
+  "filters": {
+    "fraction": 0.5,
+    "methods": [
+      "anova",
+      "mutual_info"
+    ]
+  }
+}

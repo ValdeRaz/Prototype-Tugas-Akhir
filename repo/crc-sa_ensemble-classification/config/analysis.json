@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "significance_config": "config/significance.json",
+  "calibration_bins": 10,
+  "threshold_step": 0.05,
+  "curve_points": 101,
+  "permutations": 5000,
+  "nemenyi_alpha": 0.05,
+  "fold_metrics": ["Balanced Accuracy", "Recall", "Specificity", "Precision", "F1", "ROC-AUC"],
+  "comparison_metrics": ["Balanced Accuracy", "Recall", "Specificity", "Precision", "F1", "PR-AUC", "ROC-AUC", "MCC"],
+  "recall_targets": [0.6, 0.7, 0.8],
+  "weight_grid_step": 0.05,
+  "top_probes": 50,
+  "limma_top_k": [100, 500, 1000, 5000],
+  "top_table": "gse21510/GSE21510.top.table.tsv",
+  "tree_val_size": 0.25
+}

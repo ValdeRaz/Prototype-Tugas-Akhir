@@ -1,0 +1,6 @@
+{
+  "root": "../..",
+  "source_dir": "draft/text",
+  "main": "main.tex",
+  "build_dir": "draft/build"
+}

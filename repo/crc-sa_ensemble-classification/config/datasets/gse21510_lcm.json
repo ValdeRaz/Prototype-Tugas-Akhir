@@ -1,0 +1,10 @@
+{
+  "series_matrix": "gse21510/GSE21510_series_matrix.txt.gz",
+  "sample_table": "gse21510/sample_table.csv",
+  "output": "gse21510/lcm_cancer.csv.gz",
+  "tissue": "cancer, LCM",
+  "labels": {
+    "metastatic recurrence": 1,
+    "none": 0
+  }
+}

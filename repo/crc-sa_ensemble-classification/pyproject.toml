@@ -1,0 +1,17 @@
+[project]
+name = "crc-sa-ensemble"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn>=1.6,<1.8",
+    "imbalanced-learn",
+    "xgboost",
+    "ikn-library==0.18.0",
+    "joblib",
+    "tqdm",
+]
+
+[tool.uv]
+package = false

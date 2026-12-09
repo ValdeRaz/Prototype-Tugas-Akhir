@@ -1,0 +1,10 @@
+{
+  "root": "../../..",
+  "datasets": "datasets",
+  "models": "models",
+  "analyses": "results/analyses",
+  "inferences": "results/inferences",
+  "metrics": "results/metrics",
+  "parameters": "results/parameters",
+  "logs": "logs"
+}

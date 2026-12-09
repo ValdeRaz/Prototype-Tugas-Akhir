@@ -1,0 +1,10 @@
+{
+  "n_boot": 2000,
+  "seed": 42,
+  "alpha": 0.05,
+  "primary_metric": "Balanced Accuracy",
+  "weighted_ensemble": "WeightedEnsemble",
+  "voting": ["MajorityVoting", "SoftVoting"],
+  "simple_baselines": ["L1LogReg", "StageOnly"],
+  "families": ["ensemble_vs_voting", "selection_vs_none", "against_simple_baselines", "versus_chance"]
+}

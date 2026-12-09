@@ -1,0 +1,9 @@
+{
+  "root": "../..",
+  "run": "grouped_nested_20261003-0930",
+  "output_dir": "draft/components",
+  "column_width_in": 3.5,
+  "font_size": 7,
+  "highlight": "#1f5aa6",
+  "neutral": "#707070"
+}
